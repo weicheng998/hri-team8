@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Run Inn: Team 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE: a confident board-pitch leave-behind, short sentences, plain English.
+   IDEA: a baseball lineup card from the Home Run Inn dugout.
+   PICTURE: the 2031 opening video, large, at the top.
+   COLOUR and TYPE: HRI green field, cream card, red and gold accents; Anton display + Inter.
+   LAYOUT: green hero with video, cream "card" sections, team contacts at the end. */
+:root{color-scheme:light dark;
+ --g:#0e3b2e;--g2:#1c5c47;--red:#c8102e;--gold:#f2b134;
+ --bg:light-dark(#f6efe0,#0b231b);--card:light-dark(#fffaf0,#123328);--ink:light-dark(#1d1d1b,#f3ead8);
+ --soft:light-dark(#5b5a55,#b9c7bf);--line:light-dark(#e2d6bd,#24503f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:var(--g);color:#f6efe0}
+.hero .wrap{display:grid;gap:28px}
+.kicker{color:var(--gold);font-weight:700;margin:0 0 8px}
+.hero h1{font-size:clamp(34px,6vw,58px)}
+.hero p.lede{font-size:18px;max-width:62ch;margin:12px 0 0;color:#d9e6de}
+.vid{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#000;aspect-ratio:16/9}
+.vid video{width:100%;height:100%;display:block}
+.slogan{font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--gold);margin:0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.nav a{color:#f6efe0;border:1px solid #2f7a5f;border-radius:999px;padding:10px 16px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--g2);outline:2px solid var(--gold)}
+h2{font-size:clamp(30px,4vw,44px);color:var(--ink)}
+.sub{color:var(--soft);margin:8px 0 24px;max-width:66ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rule{background:var(--g);color:#f6efe0;border:0}
+.rule .big{font-size:clamp(26px,3.4vw,38px)}
+.rule p{color:var(--gold);font-weight:700;font-size:19px;margin:12px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step b{display:block;font-size:13px;color:var(--red);letter-spacing:.02em}
+.step h3{margin:4px 0 6px;font-size:19px}
+.step p{margin:0;color:var(--soft)}
+.disc{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.t1{background:#2e8b57;color:#fff}.t2{background:var(--red);color:#fff}.t3{background:var(--gold);color:#1d1d1b}
+.metric{font-weight:700;color:var(--red);margin-top:10px!important}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.day .big{font-size:40px;color:var(--g2)}
+:root[data-theme=dark] .day .big{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .day .big{color:var(--gold)}}
+.ask ol{margin:0;padding-left:22px}.ask li{margin:8px 0;font-weight:600}
+.ask .quote{font-family:Anton,Impact,sans-serif;font-size:32px;color:var(--red);margin:16px 0 0}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.person h3{margin:0 0 2px;font-size:20px}
+.face{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;border:3px solid var(--gold);background:#fff}
+.person .role{color:var(--soft);margin:0 0 12px;font-size:15px}
+.person dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.person dt{color:var(--soft)}.person dd{margin:0;overflow-wrap:anywhere}
+.person a{color:var(--g2);font-weight:600}
+:root[data-theme=dark] .person a{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .person a{color:var(--gold)}}
+.blank{color:var(--soft);font-style:italic}
+footer{background:var(--g);color:#c9d8cf;font-size:14px}
+footer p{margin:4px 0}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}}
+@media(max-width:760px){.grid3,.days,.team{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="wrap">
+  <div>
+   <p class="kicker">Team 8 · MSAI 495 · Northwestern University</p>
+   <h1>Home Run Inn: redesign where AI pays</h1>
+   <p class="lede">Our board pitch to CEO Dan Costello. Frozen pizza is Home Run Inn's main business, and its market is shrinking. Every piece is in place. The next step is to reimagine how the company works with AI.</p>
+   <p class="slogan" style="margin-top:16px">Same recipe. Sharper instincts.</p>
+   <nav class="nav" aria-label="Sections">
+    <a href="#rule">The rule</a><a href="#first">Where AI goes first</a><a href="#days">First 90 days</a><a href="#team">Contact us</a>
+   </nav>
+  </div>
+  <div class="vid"><video src="video.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="The 2031 vision, 34-second opening video"></video></div>
+ </div>
+</section>
+
+<section class="band" id="rule">
+ <div class="wrap">
+  <h2>One rule, three steps</h2>
+  <p class="sub">The plan is not a tool or a hire. It is a way of working that every AI dollar follows.</p>
+  <div class="card rule">
+   <div class="big">Redesign Home Run Inn to find, rank and act on the problems where AI pays most.</div>
+   <p>Every AI dollar follows the ranking. Own the question. Rent the engine.</p>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+   <div class="card step"><span class="disc">1</span><b>Assess</b><h3>Look at every part of the business</h3><p>Plant, supply chain, restaurants, retail and marketing.</p></div>
+   <div class="card step"><span class="disc">2</span><b>Rank</b><h3>Rank problems by return</h3><p>More revenue, lower cost, or less risk. Each with a signed dollar baseline.</p></div>
+   <div class="card step"><span class="disc">3</span><b>Transform</b><h3>Change the work step by step</h3><p>Three projects at a time. A new one starts only when one ships or stops.</p></div>
+  </div>
+  <p class="note">Who runs it is Home Run Inn's choice: promote someone, hire, or use a partner for the first year.</p>
+ </div>
+</section>
+
+<section class="band" id="first" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Where AI goes first: cut cost, then reinvest</h2>
+  <p class="sub">The savings from step one pay for steps two and three.</p>
+  <div class="grid3">
+   <div class="card"><span class="tag t1">Cut cost</span><h3 style="margin:0 0 6px">1. Woodridge demand and capacity planning</h3><p style="margin:0">Uses data Home Run Inn already holds. Live by September 30, 2027.</p><p class="metric">About $350K a year (middle estimate)</p></div>
+   <div class="card"><span class="tag t2">Grow revenue</span><h3 style="margin:0 0 6px">2. Restaurants become test labs</h3><p style="margin:0">Opt-in tasting nights and plate cameras (no faces) show which special wins. The winner becomes the next frozen pizza.</p><p class="metric">0 to 4 new pizzas a year</p></div>
+   <div class="card"><span class="tag t3">Manage risk</span><h3 style="margin:0 0 6px">3. Proof record for the four core pizzas</h3><p style="margin:0">Batch records ready when a retailer or shopper asks.</p><p class="metric">Trust and shelf space</p></div>
+  </div>
+  <p class="note">Leading the work costs about $220K a year. In the middle case, the first project pays that back in about 16 months. All figures are our estimates from public sources, to be checked against Home Run Inn's own numbers.</p>
+ </div>
+</section>
+
+<section class="band" id="days">
+ <div class="wrap">
+  <h2>How you will know it works: day 90</h2>
+  <p class="sub">Day 0 is Monday, January 4, 2027. The day-90 review is Monday, April 5, 2027.</p>
+  <div class="days">
+   <div class="card day"><div class="big">30</div><p>Nine of ten AI ideas get an answer within five working days.</p></div>
+   <div class="card day"><div class="big">60</div><p>Three problems ranked, each with a signed dollar baseline.</p></div>
+   <div class="card day"><div class="big">90</div><p>Woodridge data is open, and the first project is ready.</p></div>
+  </div>
+  <p class="note">Our own test: if data access stalls, we were wrong, and data must come first.</p>
+  <div class="card ask" style="margin-top:24px">
+   <h3 style="margin:0 0 8px;font-size:20px">The ask</h3>
+   <ol>
+    <li>Approve the redesign, and choose who leads it by March 31, 2027.</li>
+    <li>About $220K a year to lead it. Partner spend is re-aimed, at $0 extra.</li>
+    <li>One contract change: no list number, no invoice.</li>
+   </ol>
+   <p class="quote">"Put it on the list."</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="team" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Team 8: contact us</h2>
+  <p class="sub">Master of Science in Artificial Intelligence, Northwestern University, Fall 2026.</p>
+  <div class="team">
+   <div class="card person"><img class="face" src="zeli.jpg" alt="Zeli Chen" width="96" height="96"><h3>Zeli Chen</h3><p class="role">Opening, the challenge, signals and the ask</p>
+    <dl><dt>Email</dt><dd>ZeliChen2026@u.northwestern.edu</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/zeli-chen-68b8192a9/">zeli-chen-68b8192a9</a></dd><dt>GitHub</dt><dd><a href="https://github.com/epi-hui9">github.com/epi-hui9</a></dd></dl></div>
+   <div class="card person"><img class="face" src="weicheng.jpg" alt="Weicheng Wang" width="96" height="96"><h3>Weicheng Wang</h3><p class="role">The opportunity and the rule</p>
+    <dl><dt>Email</dt><dd>WeichengWang2026@u.northwestern.edu</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/weicheng-wang-4452a033a/">weicheng-wang-4452a033a</a></dd><dt>GitHub</dt><dd><a href="https://github.com/weicheng998">github.com/weicheng998</a></dd></dl></div>
+   <div class="card person"><img class="face" src="assylbek.jpg" alt="Assylbek Oteubayev" width="96" height="96"><h3>Assylbek Oteubayev</h3><p class="role">Where AI goes first and adoption</p>
+    <dl><dt>Email</dt><dd>AssylbekOteubayev2027@u.northwestern.edu</dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/assylbek-oteubayev-660018263">assylbek-oteubayev-660018263</a></dd><dt>GitHub</dt><dd><a href="https://github.com/assylbek-creation">github.com/assylbek-creation</a></dd></dl></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>A student project for MSAI 495, Strategy and Adoption of AI in Organizations (Prof. Mike Hyzy). Not an official Home Run Inn page.</p>
+  <p>Built from public sources only. Every estimate comes with a test.</p>
+ </div>
+</footer>
+
+</body>
+</html>
